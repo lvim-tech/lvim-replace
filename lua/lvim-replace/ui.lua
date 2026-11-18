@@ -107,6 +107,16 @@ function M.open(opts)
 
     local prefills = opts.prefills or {}
     local marker = config.marker or "󰅂"
+    -- The marker is a UI glyph: in lvim-icons' "material" mode it is drawn as its 2-cell image, painted with
+    -- the image's own group (its fg is the image id). The unmarked column then takes two blanks so every row
+    -- keeps the same gutter. Any other mode leaves the glyph and the single blank as they were.
+    local marker_cells, marker_img_hl, marker_is_img = iconlib.ui_text(marker, "LvimReplaceMarker")
+    if marker_is_img then
+        marker = marker_cells
+    else
+        marker_img_hl = nil
+    end
+    local no_marker = marker_img_hl and "  " or " "
     local base_title = opts.title or "Find & Replace"
 
     -- ── the per-open instance (all helpers below close over it) ──────────────────
@@ -512,7 +522,7 @@ function M.open(opts)
         end
         for i, row in ipairs(S.rows) do
             local marked = is_marked(row)
-            local mk = marked and marker or " "
+            local mk = marked and marker or no_marker
             if row.kind == "file" then
                 local ic = iconlib.get(row.path, {})
                 local glyph = ic.glyph or ""
@@ -529,7 +539,7 @@ function M.open(opts)
                 hls[#hls + 1] = { br, pstart, pstart + #rel, "LvimReplaceFilePath", 150 }
                 hls[#hls + 1] = { br, #head, #(head .. cnt), "LvimReplaceFileCount", 150 }
                 if marked then
-                    hls[#hls + 1] = { br, 0, #mk, "LvimReplaceMarker", 220 }
+                    hls[#hls + 1] = { br, 0, #mk, marker_img_hl or "LvimReplaceMarker", 220 }
                 end
             else
                 local col1 = (row.spans[1] and row.spans[1].s or 0) + 1
@@ -558,7 +568,7 @@ function M.open(opts)
                     hls[#hls + 1] = { br, #prefix + sp.s, #prefix + sp.e, "LvimReplaceMatchDel", 160 }
                 end
                 if marked then
-                    hls[#hls + 1] = { br, 0, #mk, "LvimReplaceMarker", 220 }
+                    hls[#hls + 1] = { br, 0, #mk, marker_img_hl or "LvimReplaceMarker", 220 }
                 end
                 -- ── the REPLACEMENT (after) row — a diff only ──────────────────────
                 if diff then

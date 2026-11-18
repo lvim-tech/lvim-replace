@@ -173,6 +173,14 @@ Applying splices each marked line's spans with their replacement text (right-to-
 their offsets) and writes only the touched files — never a whole-file `rg --replace`, so only the marked
 matches change.
 
+## Icons
+
+Every icon this plugin draws is a Nerd Font glyph. When [lvim-icons](https://github.com/lvim-tech/lvim-icons)
+runs in `mode = "material"` and the terminal shows kitty unicode placeholders, the plugin's own UI glyphs are
+drawn as images of those same glyphs, in their own colours and with their columns kept; in `nerd` and `mix`
+they stay text. There is nothing to set here: the mode is lvim-icons' (`lvim-utils.icons.ui_text` does the
+work).
+
 ## License
 
 BSD-3-Clause. See `LICENSE`.
