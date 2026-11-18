@@ -106,7 +106,7 @@ function M.open(opts)
     end
 
     local prefills = opts.prefills or {}
-    local marker = config.marker or "➤"
+    local marker = config.marker or "󰅂"
     local base_title = opts.title or "Find & Replace"
 
     -- ── the per-open instance (all helpers below close over it) ──────────────────
@@ -564,11 +564,11 @@ function M.open(opts)
                 if diff then
                     local body, adds = build_after(row.text, row.spans)
                     -- Align the replacement body under the ORIGINAL body by DISPLAY width, not byte length —
-                    -- the marker glyph (`➤`) is 3 bytes but ONE cell, so a byte-based gutter shifted the `+`
+                    -- the marker glyph (`󰅂`) is 3 bytes but ONE cell, so a byte-based gutter shifted the `+`
                     -- (and the whole replacement) inward on a marked row. `aprefix` is pure ASCII, so its byte
                     -- length equals its cell width = the original prefix's display width.
                     local sign = "+"
-                    local mkw = vim.fn.strdisplaywidth(mk) -- the marker column: 1 cell (`➤` or a space)
+                    local mkw = vim.fn.strdisplaywidth(mk) -- the marker column: 1 cell (`󰅂` or a space)
                     local pw = vim.fn.strdisplaywidth(prefix) -- the original prefix's display width
                     local aprefix = string.rep(" ", mkw + 1)
                         .. sign
@@ -927,10 +927,10 @@ function M.open(opts)
         local named = store.named()
         local items = {}
         for _, r in ipairs(named) do
-            items[#items + 1] = { label = ("󰓎 %s  —  %s ➤ %s"):format(r.name, r.search, r.repl or ""), _row = r }
+            items[#items + 1] = { label = ("󰓎 %s  —  %s 󰅂 %s"):format(r.name, r.search, r.repl or ""), _row = r }
         end
         for _, r in ipairs(rows) do
-            items[#items + 1] = { label = ("%s ➤ %s  (%s)"):format(r.search, r.repl or "", r.files or ""), _row = r }
+            items[#items + 1] = { label = ("%s 󰅂 %s  (%s)"):format(r.search, r.repl or "", r.files or ""), _row = r }
         end
         if #items == 0 then
             vim.notify("lvim-replace: no saved searches yet", vim.log.levels.INFO)

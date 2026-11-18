@@ -85,7 +85,7 @@ return {
     },
     exclude = { ".git" },
     confirm_apply = 1, -- always confirm before writing to disk (a replace is destructive)
-    marker = "➤",
+    marker = "󰅂",
     persist = true,
     save = nil,
     max_history = 50,

@@ -79,7 +79,7 @@ setup() merges your options into the LIVE config. Every option at its default:
       },
       exclude = { ".git" },     -- globs always excluded (rg -g '!<glob>')
       confirm_apply = 1,        -- apply of >= N matches confirms first
-      marker = "➤",             -- the mark glyph in the front column
+      marker = "󰅂",             -- the mark glyph in the front column
       persist = true,           -- persist history + named searches (SQLite)
       save = nil,               -- store dir (nil = stdpath("data")/lvim-replace)
       max_history = 50,         -- how many recent searches to keep

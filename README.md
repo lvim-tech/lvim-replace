@@ -130,7 +130,7 @@ require("lvim-replace").setup({
     },
     exclude = { ".git" }, -- globs always excluded (rg -g '!<glob>')
     confirm_apply = 1, -- apply of >= this many matches asks to confirm first (1 = always)
-    marker = "➤", -- the mark glyph in the results' front column
+    marker = "󰅂", -- the mark glyph in the results' front column
     persist = true, -- persist history + named searches (SQLite)
     save = nil, -- store DIRECTORY (nil = stdpath("data")/lvim-replace)
     max_history = 50, -- how many recent searches to keep
