@@ -59,12 +59,14 @@ function M.check()
     if pcall(require, "lvim-utils.icons") then
         health.ok("lvim-utils.icons found (file devicons in result headers)")
     else
-        health.info("lvim-utils.icons unavailable — result headers show no file icons")
+        health.error("lvim-utils.icons not found — lvim-utils is required")
     end
 
     -- Persistence (history + named searches).
     if config.persist == false then
         health.info("persistence disabled (config.persist = false) — no history / named searches")
+    elseif not pcall(require, "lvim-utils.store") then
+        health.error("lvim-utils.store not found — lvim-utils is required")
     elseif store.available() then
         health.ok("sqlite.lua found — history + named searches persisted at " .. (store.path() or "?"))
         health.info("schema version " .. tostring(store.schema_version()))

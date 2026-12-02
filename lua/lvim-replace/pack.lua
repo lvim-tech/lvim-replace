@@ -7,5 +7,7 @@ return {
         "lvim-tech/lvim-ui",
         "lvim-tech/lvim-utils",
     },
-    optional = {},
+    optional = {
+        "kkharji/sqlite.lua",
+    },
 }

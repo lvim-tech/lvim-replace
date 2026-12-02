@@ -47,15 +47,21 @@ identically in the results and in the applied change.
 
 - Neovim >= 0.12
 - [ripgrep](https://github.com/BurntSushi/ripgrep) (`rg`) >= 14 recommended
-- `lvim-utils` and `lvim-ui` (part of the lvim-tech set)
+- [lvim-utils](https://github.com/lvim-tech/lvim-utils) and [lvim-ui](https://github.com/lvim-tech/lvim-ui)
 - `sqlite.lua` — optional, only for history / named searches (search & replace work without it)
 
 ## Installation
 
+[lvim-pack](https://github.com/lvim-tech/lvim-pack) reads the plugin's `pack.lua` and installs what it requires by itself; with `vim.pack` or any other manager, list those dependencies yourself.
+
 Install with the lvim-tech **lvim-installer**, or with Neovim's native `vim.pack`:
 
 ```lua
-vim.pack.add({ "https://github.com/lvim-tech/lvim-replace" })
+vim.pack.add({
+    "https://github.com/lvim-tech/lvim-utils",
+    "https://github.com/lvim-tech/lvim-ui",
+    "https://github.com/lvim-tech/lvim-replace",
+})
 require("lvim-replace").setup()
 ```
 
